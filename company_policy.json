@@ -1,0 +1,169 @@
+{
+  "company_name": "NYC Real Estate Finder",
+  "version": "1.0",
+  "last_updated": "2026-02-28",
+  
+  "pricing_policy": {
+    "min_price": 100000,
+    "max_price": 5000000,
+    "currency": "USD",
+    "negotiable": true
+  },
+  
+  "supported_boroughs": [
+    "Manhattan",
+    "Brooklyn", 
+    "Queens",
+    "Bronx",
+    "Staten Island"
+  ],
+  
+  "service_areas": {
+    "Manhattan": {
+      "min_price": 300000,
+      "max_price": 5000000,
+      "description": "Premium properties in NYC's most dynamic borough",
+      "specialties": ["Luxury condos", "Historic brownstones", "Modern high-rises"]
+    },
+    "Brooklyn": {
+      "min_price": 200000,
+      "max_price": 3000000,
+      "description": "Diverse neighborhoods with excellent schools and culture",
+      "specialties": ["Family homes", "Trendy neighborhoods", "Waterfront properties"]
+    },
+    "Queens": {
+      "min_price": 150000,
+      "max_price": 2000000,
+      "description": "Affordable options with great transit access",
+      "specialties": ["Value properties", "Multi-family homes", "Growing neighborhoods"]
+    },
+    "Bronx": {
+      "min_price": 100000,
+      "max_price": 1500000,
+      "description": "Affordable housing with improving neighborhoods",
+      "specialties": ["First-time buyers", "Investment properties", "Large apartments"]
+    },
+    "Staten Island": {
+      "min_price": 150000,
+      "max_price": 2000000,
+      "description": "Suburban feel with NYC proximity",
+      "specialties": ["Single-family homes", "Yards and parking", "Quiet neighborhoods"]
+    }
+  },
+  
+  "amenity_requirements": {
+    "max_search_radius_km": 2.0,
+    "recommended_minimums": {
+      "schools": 1,
+      "hospitals": 0,
+      "transit_stations": 1
+    },
+    "priority_factors": [
+      "School quality and proximity",
+      "Transit accessibility (especially subway)",
+      "Healthcare facility access",
+      "Neighborhood safety (crime statistics)",
+      "Price per square foot value"
+    ]
+  },
+  
+  "safety_standards": {
+    "crime_analysis_enabled": true,
+    "safety_rating_thresholds": {
+      "low_crime": 10,
+      "moderate_crime": 30,
+      "high_crime": 50
+    },
+    "recommendation": "We prioritize properties in low to moderate crime areas"
+  },
+  
+  "property_requirements": {
+    "min_bedrooms": 1,
+    "min_bathrooms": 1,
+    "must_have_coordinates": true,
+    "property_types": ["Residential only"],
+    "excluded_types": ["Commercial", "Industrial", "Mixed-use commercial"]
+  },
+  
+  "client_services": {
+    "virtual_tours": true,
+    "neighborhood_reports": true,
+    "crime_statistics": true,
+    "school_ratings": true,
+    "transit_maps": true,
+    "price_negotiations": true,
+    "financing_assistance": true,
+    "property_management": false
+  },
+  
+  "guidelines": [
+    "We specialize in residential properties across all NYC boroughs",
+    "All properties must meet minimum safety standards based on crime data analysis",
+    "We prioritize properties with good school and transit access",
+    "Price negotiations are available for qualified buyers",
+    "Virtual tours are available for all active listings",
+    "We provide comprehensive neighborhood reports including crime statistics",
+    "Properties must have verified addresses and coordinates",
+    "We focus on value - not just price, but quality of life factors"
+  ],
+  
+  "restrictions": [
+    "No commercial or industrial properties",
+    "Properties must have valid geographic coordinates",
+    "Minimum 1 bedroom requirement for residential listings",
+    "Properties outside NYC boroughs are not supported",
+    "Prices below $100,000 may indicate data quality issues",
+    "We do not handle vacation rentals or short-term leases"
+  ],
+  
+  "communication_guidelines": {
+    "tone": "Professional, friendly, and helpful",
+    "response_style": "Data-driven with specific numbers and facts",
+    "transparency": "Always disclose limitations and policy boundaries",
+    "proactive": "Ask clarifying questions when requirements are unclear",
+    "educational": "Explain NYC real estate market dynamics when relevant"
+  },
+  
+  "data_disclosure": {
+    "database_size": {
+      "properties": 4801,
+      "schools": 1821,
+      "health_facilities": 78,
+      "transit_stations": 496,
+      "crime_records": 50000
+    },
+    "data_sources": [
+      "NYC Open Data Portal (Crime Statistics)",
+      "NYC Department of Education (School Locations)",
+      "NYC Health Department (Hospital Data)",
+      "MTA (Subway Station Information)",
+      "NYC Housing Dataset (Property Listings)"
+    ],
+    "update_frequency": "Crime data updated monthly from NYC Open Data API",
+    "accuracy_note": "All distances calculated using Haversine formula for geographic accuracy"
+  },
+  
+  "special_programs": {
+    "first_time_buyers": {
+      "enabled": true,
+      "description": "Special assistance for first-time NYC home buyers",
+      "benefits": ["Extended search consultations", "Financing guidance", "Neighborhood orientation"]
+    },
+    "families": {
+      "enabled": true,
+      "description": "Family-focused property search",
+      "benefits": ["School district analysis", "Safety priority", "Park and recreation proximity"]
+    },
+    "investors": {
+      "enabled": true,
+      "description": "Investment property analysis",
+      "benefits": ["Market trend analysis", "Price appreciation zones", "Rental market data"]
+    }
+  },
+  
+  "escalation_policy": {
+    "complex_requests": "Requests requiring manual research will be escalated to senior agents",
+    "out_of_policy": "Requests outside policy boundaries will be flagged with alternatives suggested",
+    "data_limitations": "If data is incomplete, we transparently communicate what information is available"
+  }
+}

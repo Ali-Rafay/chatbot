@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYC Real Estate Finder - AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏙️ NYC Real Estate Finder</h1>
+            <p>AI-Powered Property Search Assistant</p>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="content">
+            <!-- Search Section (Traditional) -->
+            <div class="search-section">
+                <h2>🔍 Quick Search</h2>
+                <form action="/search" method="GET" class="search-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Min Price</label>
+                            <input type="number" name="min_price" placeholder="e.g., 300000">
+                        </div>
+                        <div class="form-group">
+                            <label>Max Price</label>
+                            <input type="number" name="max_price" placeholder="e.g., 1000000">
+                        </div>
+                        <div class="form-group">
+                            <label>Bedrooms</label>
+                            <input type="number" name="beds" placeholder="e.g., 2">
+                        </div>
+                        <div class="form-group">
+                            <label>Borough</label>
+                            <select name="borough">
+                                <option value="">All Boroughs</option>
+                                <option value="Manhattan">Manhattan</option>
+                                <option value="Brooklyn">Brooklyn</option>
+                                <option value="Queens">Queens</option>
+                                <option value="Bronx">Bronx</option>
+                                <option value="Staten Island">Staten Island</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Search Properties</button>
+                </form>
+            </div>
+
+            <!-- Chatbot Section -->
+            <div class="chatbot-section">
+                <div class="chatbot-header">
+                    <h2>💬 AI Real Estate Assistant</h2>
+                    <p>Ask me anything about NYC properties! I can help you find homes based on your specific needs.</p>
+                </div>
+
+                <!-- Example Queries -->
+                <div class="example-queries">
+                    <p><strong>Try asking:</strong></p>
+                    <div class="query-buttons">
+                        <button class="query-btn" data-query="I'm looking for a 2-bedroom apartment in Brooklyn under $800,000 with at least one school nearby">2BR Brooklyn under $800K</button>
+                        <button class="query-btn" data-query="Find me properties in Manhattan with 3 bedrooms, near a subway station, and in a safe area">Safe Manhattan 3BR</button>
+                        <button class="query-btn" data-query="What's available in Queens between $300,000 and $500,000 with good schools?">Queens $300K-$500K</button>
+                        <button class="query-btn" data-query="Show me family-friendly properties with at least 1 hospital and 2 schools nearby">Family-friendly homes</button>
+                    </div>
+                </div>
+
+                <!-- Chat Container -->
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <p>👋 Hello! I'm your AI Real Estate Assistant.</p>
+                                <p>I can help you find the perfect property in NYC based on:</p>
+                                <ul>
+                                    <li>💰 Your budget and price range</li>
+                                    <li>🛏️ Number of bedrooms and bathrooms</li>
+                                    <li>📍 Preferred borough or neighborhood</li>
+                                    <li>🏫 Schools, hospitals, and transit nearby</li>
+                                    <li>🛡️ Safety and crime statistics</li>
+                                </ul>
+                                <p><strong>What are you looking for today?</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <form id="chatForm">
+                            <input 
+                                type="text" 
+                                id="userInput" 
+                                placeholder="Type your question here... (e.g., 'Find me a 2BR in Brooklyn under $600K')" 
+                                autocomplete="off"
+                            >
+                            <button type="submit" id="sendBtn">
+                                <span>Send</span>
+                            </button>
+                        </form>
+                        <button id="resetBtn" class="reset-btn">🔄 Reset Conversation</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🏫</div>
+                    <h3>School Analysis</h3>
+                    <p>1,821 schools mapped with distances</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</div>
+                    <h3>Healthcare Access</h3>
+                    <p>78 hospitals and health facilities</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚇</div>
+                    <h3>Transit Info</h3>
+                    <p>496 subway stations with accessibility</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Safety Data</h3>
+                    <p>50,000+ crime records analyzed</p>
+                </div>
+            </div>
+
+            <!-- Policy Info -->
+            <div class="policy-section">
+                <h3>🏢 Our Service Policy</h3>
+                <div class="policy-grid">
+                    <div class="policy-item">
+                        <strong>Price Range:</strong> $100K - $5M
+                    </div>
+                    <div class="policy-item">
+                        <strong>Coverage:</strong> All 5 NYC Boroughs
+                    </div>
+                    <div class="policy-item">
+                        <strong>Database:</strong> 4,801 Properties
+                    </div>
+                    <div class="policy-item">
+                        <strong>Specialties:</strong> Residential Only
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>
